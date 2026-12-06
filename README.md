@@ -1,7 +1,7 @@
 # KoLand OS · Universal OTA Updates (`Obsidian Native Rust`)
 
-![Versión](https://img.shields.io/badge/KoLand_OS-v4.0.0-10b981?style=for-the-badge)
-![Codename](https://img.shields.io/badge/Edici%C3%B3n-Obsidian_Native_Rust-18181b?style=for-the-badge)
+![Versión](https://img.shields.io/badge/KoLand_OS-v4.1.0-10b981?style=for-the-badge)
+![Codename](https://img.shields.io/badge/Edici%C3%B3n-Liquid_Glass_v13-18181b?style=for-the-badge)
 ![Arquitectura](https://img.shields.io/badge/Universal-x86--64-3b82f6?style=for-the-badge)
 ![Shell RAM](https://img.shields.io/badge/Shell_Rust-~20_MB_PSS-f59e0b?style=for-the-badge)
 
@@ -13,24 +13,24 @@ Servidor oficial de actualizaciones OTA firmadas (SHA-256) e instalador universa
 
 | Campo | Valor |
 | --- | --- |
-| **Versión actual** | `v4.0.0` (*Obsidian Native Rust*) |
-| **Fecha de lanzamiento** | `2026-11-26` |
+| **Versión actual** | `v4.1.0` (*Liquid Glass v13*) |
+| **Fecha de lanzamiento** | `2026-12-06` |
 | **Canal** | `Stable · Universal x86_64` |
 | **Tamaño del paquete** | `13MB` |
-| **Firma SHA-256** | `9e09adf0ef4acbd674d8ac4f8a577f5496f695ad48e927efa0f30b9fa8b29515` |
-| **Release en GitHub** | [`v4.0.0`](https://github.com/eroicoyt778-ops/koland-updates/releases/tag/v4.0.0) |
-| **Manifiesto OTA** | [`manifest.json`](https://github.com/eroicoyt778-ops/koland-updates/releases/download/v4.0.0/manifest.json) · [`main/manifest.json`](https://raw.githubusercontent.com/eroicoyt778-ops/koland-updates/main/manifest.json) |
+| **Firma SHA-256** | `0e0df3b9474a18e1b5363d6532e47fed8edfa34e2ec6c42271cfc55270c11a00` |
+| **Release en GitHub** | [`v4.1.0`](https://github.com/eroicoyt778-ops/koland-updates/releases/tag/v4.1.0) |
+| **Manifiesto OTA** | [`manifest.json`](https://github.com/eroicoyt778-ops/koland-updates/releases/download/v4.1.0/manifest.json) · [`main/manifest.json`](https://raw.githubusercontent.com/eroicoyt778-ops/koland-updates/main/manifest.json) |
 | **Paquete Universal** | [`endha-koland-universal.tar.zst`](https://github.com/eroicoyt778-ops/koland-updates/releases/latest/download/endha-koland-universal.tar.zst) |
 
 ---
 
 ## Novedades destacadas
 
+- KoLand 4.1 · Liquid Glass v13 + Optimización 120Hz + Fix Cursor Juegos: rediseño completo Apple iOS 26 monocromático (tipografía Adwaita Sans ExtraBold blanco-platino, óptica 3D en colores sólidos, micro-frost GPU de 4 taps, controles tipo cápsula/gota sin filtro negro ni artefactos en hover) aplicado a la Barra de tareas, Batería, Brillo, Audio, Wi-Fi, Bluetooth, Notificaciones, Toasts, Launcher y Vista Previa del Dock; -16x carga de blur GPU en 120Hz (caché 5.7%→74.9%, downscale 2x interior + borde 1:1, sin cascada al abrir paneles ni reseteos de dt en animaciones, 0% CPU en reposo); fix definitivo de cursor invisible al salir de Roblox/juegos multi-monitor + tema vectorial Kuart-Liquid-Glass; actualizador OTA seguro con KillMode=process y recarga atómica de hyprglass.so
 - KoLand 4.0 · Shell 100% Nativo en Rust (endha-shell ~20 MB PSS · 0% CPU · Quickshell retirado): nueva Barra de tareas adaptable (4 bordes: Abajo/Arriba/Izquierda/Derecha + modo Compacto en Ajustes → Personalizar), Polkit nativo sd-bus, Bloqueo ext-session-lock-v1 + PAM, Wallpaper multi-monitor sin SHM residente, SDDM Obsidian Wayland 0-RAM (weston kiosk adaptativo para AMD/Intel/NVIDIA), migración automática sin procesos duplicados y soporte universal x86-64
 - Motor Core Nativo en Rust v1.0 (endha-core + endha-repose v6.0 · 858 KB · x86-64 universal): reescritura completa en Rust sin dependencias de Telemetría (3.5x), Audio/Modo Múltiple (8.1x · 0 python3), Detector Reposo (2.1x · 0 jq), Gaming Overdrive con syscalls Linux directas (13.2x), Pantalla/Nocturno/SDDM/Importador de Fondos, OTA con SHA-256 nativo (6.7x) y controlador root endha-repose v6.0 (<2 ms con flock/prlimit64 nativos)
 - Controlador Universal de Ventilador v2.0 + Perfiles Térmicos v5.0: soporte nativo en C para ThinkPad Classic y Edge E431 (/proc/acpi/ibm/fan + thinkpad_hwmon PWM + auto fan_control=1 en caliente), IdeaPad/Legion, ASUS EC y hwmon PWM universal; instalación automática de koland-fan-control.service en el Paquete Universal y OTA; selector clicable Auto/Medio/Máximo en el icono de ventilador y corrección del salto de perfil Turbo/Normal a Ahorro en CPUs sin ACPI platform_profile
 - Fix definitivo de Batería Fijada sobre Pantalla Completa + Paquete Universal: mantiene Batería fija en capa Overlay (F11/juegos) con telemetría y Liquid Glass v11 en vivo incluso en laptops de 1 monitor, corrige el congelamiento en instalaciones universales migrando harich-wall.service a QSG_RENDER_LOOP=basic + sin mesa_glthread + new_render_scheduling=false + direct_scanout=0 dinámico mientras está fijado, añade desfijado/cierre en 1 clic dentro de juegos + botón ✕ + atajo SUPER+B y unifica prlimit/renice root en endha-repose
-- Fix crítico del panel de Batería en juegos (PCs de 1 monitor): auto-desfijado/cierre limpio al entrar en Pantalla Completa, telemetría en vivo sin congelarse, botón cerrar directo en modo Fijado, commit inmediato de capa Wayland y soporte de desactivación manual de Gaming Overdrive
 
 ---
 
