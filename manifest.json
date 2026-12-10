@@ -1,15 +1,16 @@
 {
-  "version": "5.0.0",
+  "version": "5.0.1",
   "codename": "Wayland Overdrive",
   "releasedAt": "2026-12-09",
   "channel": "Stable · Universal x86_64",
   "sizeMB": "5MB",
-  "sha256": "f9d99be7aae3152b3801c572b5f83f5ed20f454b1fdbb75caae5b83a8964b81b",
-  "downloadUrl": "https://github.com/eroicoyt778-ops/koland-updates/releases/download/v5.0.0/endha-koland-universal.tar.zst",
+  "sha256": "70f2a95ac1e236e19964ceb147a0c790674c54c2a97f635ad63812a69f9e21d0",
+  "downloadUrl": "https://github.com/eroicoyt778-ops/koland-updates/releases/download/v5.0.1/endha-koland-universal.tar.zst",
   "highlights": [
-    "Kuart Login Nativo (Wayland puro · greetd + kuart-greeter en Rust): reemplaza SDDM por defecto tras auto-verificación de salud y librerías (~2 MB RAM, 0 X11/Qt6), manteniendo SDDM Wayland instalado como respaldo manual instantáneo ('sddm' / 'kuart-login') y rescate TTY ('kuart')",
+    "Kuart Login Nativo v2 (Wayland puro · greetd + kuart-greeter en Rust): soporte multi-monitor real sin pantallas negras, transición instantánea (<0.7 s) sin bloqueo al iniciar sesión, PAM limpio (/etc/pam.d/greetd-greeter sin errores de keyring/gvfsd/xdg-user-dirs), sincronización de reloj/tema y respaldo instantáneo SDDM ('sddm' / 'kuart-login') + rescate TTY ('kuart')",
+    "Panel Wi-Fi y Bluetooth blindados: corregido cierre instantáneo al pedir contraseña Wi-Fi o PIN Bluetooth en Hyprland (FocusGrab), soporte para pegar contraseña con Ctrl+V, limpieza automática de perfiles rotos/duplicados en NetworkManager y reapertura automática del campo ante clave incorrecta",
     "Fondos de Pantalla Animados Nativos (kuart-wall en Rust + libmpv VA-API/NVDEC): renderizado directo GPU zero-copy multi-monitor con pausa inteligente al cubrir ventana, pantalla completa, batería, reposo, bloqueo y Modo Juego (0% CPU en fondos estáticos)",
-    "Game Mode Overdrive v3.0 (Universal AMD/Intel/NVIDIA): activación automática de scx_lavd --performance (sched_ext) con retorno limpio a EEVDF, partición híbrida inteligente para CPUs <=4 núcleos, PipeWire baja latencia (512 quantum / 10.6 ms), pm_qos 10 µs sin C-states profundos, separación de IRQs USB/Wi-Fi, sin wake-lag en hubs USB, THP madvise, compositor nice -14, Auto-DND en partida, desactivación global de blur en doble monitor y neutralización de Feral gamemode.ini + tope TTM 4 GiB",
-    "Escritorio Ultra-Ligero y Estable (-66 MB RAM + -75% blur GPU): endha-shell con GIO_USE_VFS=local (evita despertar gvfsd/fuse/metadata), aislamiento de apps lanzadas en cgroup propio (systemd-run --user --scope protegiendo contra systemd-oomd), live_resample_fps=30 en Liquid Glass v13, cierre limpio SIGTERM sin Broken pipe, XDG_CURRENT_DESKTOP=Hyprland limpio para portales, cero forks directos a hyprctl del sistema y limpieza automática de paquetes legacy reemplazados"
+    "Game Mode Overdrive v3.0 (Universal AMD/Intel/NVIDIA): scx_lavd --performance (sched_ext) con retorno limpio a EEVDF, partición híbrida para CPUs <=4 núcleos, PipeWire 512 quantum (10.6 ms), pm_qos 10 µs, separación de IRQs USB/Wi-Fi, compositor nice -14, Auto-DND, desactivación global de blur en doble monitor y neutralización de Feral gamemode.ini + tope TTM",
+    "Escritorio Ultra-Ligero y Estable (-66 MB RAM + -75% blur GPU): endha-shell con GIO_USE_VFS=local, aislamiento de apps en cgroup propio (systemd-run --user --scope), live_resample_fps=30 en Liquid Glass v13, cierre limpio SIGTERM y limpieza automática de paquetes legacy"
   ]
 }
