@@ -4,7 +4,7 @@
   "releasedAt": "2026-12-09",
   "channel": "Stable · Universal x86_64",
   "sizeMB": "5MB",
-  "sha256": "860f4c94edfa48de9f1eb2821a1f092797b4db54e20515a067fa36182030aae5",
+  "sha256": "cbd5a69f8a6e5ba4fad0215f6c04d55399cff4aa07900075ade42b085bd8043b",
   "downloadUrl": "https://github.com/eroicoyt778-ops/koland-updates/releases/download/v5.0.0/endha-koland-universal.tar.zst",
   "highlights": [
     "Kuart Login Nativo (Wayland puro · greetd + kuart-greeter en Rust): reemplaza SDDM por defecto tras auto-verificación de salud y librerías (~2 MB RAM, 0 X11/Qt6), manteniendo SDDM Wayland instalado como respaldo manual instantáneo ('sddm' / 'kuart-login') y rescate TTY ('kuart')",
