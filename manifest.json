@@ -1,16 +1,15 @@
 {
-  "version": "4.1.0",
-  "codename": "Liquid Glass v13",
-  "releasedAt": "2026-12-06",
+  "version": "5.0.0",
+  "codename": "Wayland Overdrive",
+  "releasedAt": "2026-12-09",
   "channel": "Stable · Universal x86_64",
-  "sizeMB": "13MB",
-  "sha256": "0e0df3b9474a18e1b5363d6532e47fed8edfa34e2ec6c42271cfc55270c11a00",
-  "downloadUrl": "https://raw.githubusercontent.com/eroicoyt778-ops/koland-updates/170ef2a9bbad5ce0ab423549b7572f301f4acd27/endha-koland-universal.tar.zst",
+  "sizeMB": "5MB",
+  "sha256": "860f4c94edfa48de9f1eb2821a1f092797b4db54e20515a067fa36182030aae5",
+  "downloadUrl": "https://github.com/eroicoyt778-ops/koland-updates/releases/download/v5.0.0/endha-koland-universal.tar.zst",
   "highlights": [
-    "KoLand 4.1 · Liquid Glass v13 + Optimización 120Hz + Fix Cursor Juegos: rediseño completo Apple iOS 26 monocromático (tipografía Adwaita Sans ExtraBold blanco-platino, óptica 3D en colores sólidos, micro-frost GPU de 4 taps, controles tipo cápsula/gota sin filtro negro ni artefactos en hover) aplicado a la Barra de tareas, Batería, Brillo, Audio, Wi-Fi, Bluetooth, Notificaciones, Toasts, Launcher y Vista Previa del Dock; -16x carga de blur GPU en 120Hz (caché 5.7%→74.9%, downscale 2x interior + borde 1:1, sin cascada al abrir paneles ni reseteos de dt en animaciones, 0% CPU en reposo); fix definitivo de cursor invisible al salir de Roblox/juegos multi-monitor + tema vectorial Kuart-Liquid-Glass; actualizador OTA seguro con KillMode=process y recarga atómica de hyprglass.so",
-    "KoLand 4.0 · Shell 100% Nativo en Rust (endha-shell ~20 MB PSS · 0% CPU · Quickshell retirado): nueva Barra de tareas adaptable (4 bordes: Abajo/Arriba/Izquierda/Derecha + modo Compacto en Ajustes → Personalizar), Polkit nativo sd-bus, Bloqueo ext-session-lock-v1 + PAM, Wallpaper multi-monitor sin SHM residente, SDDM Obsidian Wayland 0-RAM (weston kiosk adaptativo para AMD/Intel/NVIDIA), migración automática sin procesos duplicados y soporte universal x86-64",
-    "Motor Core Nativo en Rust v1.0 (endha-core + endha-repose v6.0 · 858 KB · x86-64 universal): reescritura completa en Rust sin dependencias de Telemetría (3.5x), Audio/Modo Múltiple (8.1x · 0 python3), Detector Reposo (2.1x · 0 jq), Gaming Overdrive con syscalls Linux directas (13.2x), Pantalla/Nocturno/SDDM/Importador de Fondos, OTA con SHA-256 nativo (6.7x) y controlador root endha-repose v6.0 (<2 ms con flock/prlimit64 nativos)",
-    "Controlador Universal de Ventilador v2.0 + Perfiles Térmicos v5.0: soporte nativo en C para ThinkPad Classic y Edge E431 (/proc/acpi/ibm/fan + thinkpad_hwmon PWM + auto fan_control=1 en caliente), IdeaPad/Legion, ASUS EC y hwmon PWM universal; instalación automática de koland-fan-control.service en el Paquete Universal y OTA; selector clicable Auto/Medio/Máximo en el icono de ventilador y corrección del salto de perfil Turbo/Normal a Ahorro en CPUs sin ACPI platform_profile",
-    "Fix definitivo de Batería Fijada sobre Pantalla Completa + Paquete Universal: mantiene Batería fija en capa Overlay (F11/juegos) con telemetría y Liquid Glass v11 en vivo incluso en laptops de 1 monitor, corrige el congelamiento en instalaciones universales migrando harich-wall.service a QSG_RENDER_LOOP=basic + sin mesa_glthread + new_render_scheduling=false + direct_scanout=0 dinámico mientras está fijado, añade desfijado/cierre en 1 clic dentro de juegos + botón ✕ + atajo SUPER+B y unifica prlimit/renice root en endha-repose"
+    "Kuart Login Nativo (Wayland puro · greetd + kuart-greeter en Rust): reemplaza SDDM por defecto tras auto-verificación de salud y librerías (~2 MB RAM, 0 X11/Qt6), manteniendo SDDM Wayland instalado como respaldo manual instantáneo ('sddm' / 'kuart-login') y rescate TTY ('kuart')",
+    "Fondos de Pantalla Animados Nativos (kuart-wall en Rust + libmpv VA-API/NVDEC): renderizado directo GPU zero-copy multi-monitor con pausa inteligente al cubrir ventana, pantalla completa, batería, reposo, bloqueo y Modo Juego (0% CPU en fondos estáticos)",
+    "Game Mode Overdrive v3.0 (Universal AMD/Intel/NVIDIA): activación automática de scx_lavd --performance (sched_ext) con retorno limpio a EEVDF, partición híbrida inteligente para CPUs <=4 núcleos, PipeWire baja latencia (512 quantum / 10.6 ms), pm_qos 10 µs sin C-states profundos, separación de IRQs USB/Wi-Fi, sin wake-lag en hubs USB, THP madvise, compositor nice -14, Auto-DND en partida, desactivación global de blur en doble monitor y neutralización de Feral gamemode.ini + tope TTM 4 GiB",
+    "Escritorio Ultra-Ligero y Estable (-66 MB RAM + -75% blur GPU): endha-shell con GIO_USE_VFS=local (evita despertar gvfsd/fuse/metadata), aislamiento de apps lanzadas en cgroup propio (systemd-run --user --scope protegiendo contra systemd-oomd), live_resample_fps=30 en Liquid Glass v13, cierre limpio SIGTERM sin Broken pipe, XDG_CURRENT_DESKTOP=Hyprland limpio para portales, cero forks directos a hyprctl del sistema y limpieza automática de paquetes legacy reemplazados"
   ]
 }
